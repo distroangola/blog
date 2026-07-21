@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DISTRO ANGOLA | Distribuição Musical Oficial</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1e1a2f;
+            scroll-behavior: smooth;
+        }
+
+        /* Paleta Roxo lilás + branco */
+        :root {
+            --lilac-light: #f4eaff;
+            --lilac-primary: #9b4dff;
+            --lilac-deep: #7c3aed;
+            --lilac-soft: #e9d5ff;
+            --dark-text: #0f0c1f;
+            --gray-text: #2d2a3e;
+        }
+
+        /* Header & Navegação */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(155, 77, 255, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0.9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            color: var(--lilac-primary);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #9b4dff, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            color: #111;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e1a2f;
+            padding: 0.5rem 1rem;
+            transition: 0.2s;
+            border-radius: 50px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--lilac-soft);
+            color: var(--lilac-deep);
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--lilac-deep);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, #1e1a2f, #9b4dff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .section-sub {
+            color: #4a3b6e;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+            border-left: 4px solid var(--lilac-primary);
+            padding-left: 1rem;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #ffffff, #faf5ff);
+            border-radius: 2rem;
+            margin: 2rem auto 0;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0a0720;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            color: var(--lilac-primary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #2c263f;
+            margin: 1.5rem 0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--lilac-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(155, 77, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--lilac-deep);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-lilac {
+            background: transparent;
+            border: 2px solid var(--lilac-primary);
+            color: var(--lilac-deep);
+        }
+
+        .btn-outline-lilac:hover {
+            background: var(--lilac-primary);
+            color: white;
+        }
+
+        /* Cards (Serviços, Planos) */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: #fefcff;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            transition: 0.2s;
+            border: 1px solid #ede9fe;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .service-card i {
+            font-size: 2.2rem;
+            color: var(--lilac-primary);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: #3a3650;
+            line-height: 1.4;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid var(--lilac-soft);
+            transition: 0.25s;
+        }
+
+        .plan-card.featured {
+            border-top: 5px solid var(--lilac-primary);
+            transform: scale(1.02);
+            background: #fefaff;
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--lilac-deep);
+            margin: 1rem 0;
+        }
+
+        .faq-item {
+            background: #fbfaff;
+            border-radius: 1.5rem;
+            margin-bottom: 1rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 4px solid var(--lilac-primary);
+        }
+
+        .faq-question {
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-answer {
+            margin-top: 0.8rem;
+            color: #2d2a3e;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        /* Catálogo */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .catalog-item {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid #e9dffa;
+            transition: 0.2s;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .catalog-icon {
+            font-size: 3rem;
+            color: var(--lilac-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0b1c;
+            color: #e2dcf5;
+            padding: 2.5rem 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-links a, .legal-links a {
+            color: #cfc6f0;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover, .legal-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            margin-top: 0.5rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 0.4rem 0.6rem 0.4rem 0;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .social-icons i {
+            font-size: 1.3rem;
+            transition: 0.2s;
+            color: #e2dcf5;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-icons a[href*="x.com"]:hover { background: #000000; }
+        .social-icons a[href*="instagram"]:hover { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4); }
+        .social-icons a[href*="facebook"]:hover { background: #1877f2; }
+        .social-icons a[href*="youtube"]:hover { background: #ff0000; }
+
+        .social-icons a:hover i {
+            color: #ffffff;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #2a2342;
+            margin-top: 2rem;
+        }
+
+        /* Modal legal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 2rem;
+            padding: 2rem;
+            color: #111;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            color: var(--lilac-deep);
+        }
+        .close-modal {
+            background: var(--lilac-primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 880px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 1.2rem;
+            }
+        }
+
+        button, .btn {
+            cursor: pointer;
+        }
+        .external-link-icon {
+            font-size: 0.75rem;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="data:image/png;base64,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" alt="DISTRO ANGOLA" style="height:40px; width:40px; object-fit:contain;">
+            <span>DISTRO ANGOLA</span>
+        </div>
+        <div class="menu-icon" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#planos">Planos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#suporte">Suporte</a></li>
+            <li><a href="#chatbot-link" id="chatbotNavBtn">Chatbot</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- HOME Section -->
+    <section id="home">
+        <div class="hero">
+            <h1>Distribua sua música <span class="highlight">para o mundo</span></h1>
+            <p>Distribuindo o futuro da música africana para o mundo.<br><strong>Primeira Distribuidora de música digital em Angola.</strong></p>
+            <p style="font-size: 1rem; margin-top: -0.5rem;">A DISTRO ANGOLA é uma plataforma de distribuição e desenvolvimento artístico criada pela empresa DISTRO ANGOLA Group para artistas independentes, produtores e selos que desejam lançar música globalmente com profissionalismo, transparência e controlo dos direitos.</p>
+            <div class="btn-group">
+                <a href="https://distroangola.github.io/app" target="_blank" class="btn btn-primary"><i class="fas fa-rocket"></i> Começar Agora</a>
+                <a href="https://distroangola.github.io/app" target="_blank" class="btn btn-outline-lilac"><i class="fas fa-microphone-alt"></i> Tornar-se Artista</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <h2 class="section-title">📖 Sobre a Distro Angola</h2>
+        <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(280px,1fr));">
+            <div class="service-card"><i class="fas fa-calendar-alt"></i><h3>Fundação</h3><p><strong>2025</strong> · Luanda, Angola</p><p>Nasceu com o propósito de quebrar barreiras que artistas independentes angolanos e africanos enfrentam na indústria digital.</p></div>
+            <div class="service-card"><i class="fas fa-bullseye"></i><h3>Missão</h3><p>Capacitar artistas independentes com tecnologia, distribuição global e ferramentas de monetização sustentável. Especialmente, facilitar artistas angolanos a receberem royalties em kwanzas.</p></div>
+            <div class="service-card"><i class="fas fa-globe-africa"></i><h3>Visão</h3><p>Tornar-se uma das principais music-techs de África, conectando talento africano ao mercado global.</p></div>
+        </div>
+        <div style="background: #f9f6fe; border-radius: 1.5rem; padding: 1.7rem; margin-top: 1.5rem;">
+            <p style="font-weight: 500;"><i class="fas fa-chart-line" style="color:#9b4dff;"></i> Credibilidade: Gestão de catálogo, royalties transparentes, parcerias globais com plataformas como Spotify, Apple Music, Facebook, Instagram, Boomplay, TikTok e mais.</p>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+        <h2 class="section-title">🎛️ Nossos Serviços</h2>
+        <div class="grid-cards">
+            <div class="service-card"><i class="fas fa-globe"></i><h3>Distribuição Digital Mundial</h3><p>Lançamento em +50 lojas e streaming.</p></div>
+            <div class="service-card"><i class="fas fa-coins"></i><h3>Monetização de Royalties</h3><p>80% para o artista, gestão completa.</p></div>
+            <div class="service-card"><i class="fab fa-youtube"></i><h3>YouTube Content ID</h3><p>Proteção e receitas no YouTube.</p></div>
+            <div class="service-card"><i class="fas fa-user-check"></i><h3>Gestão de Perfis de Artista</h3><p>Verificação e curadoria nas plataformas.</p></div>
+            <div class="service-card"><i class="fas fa-copyright"></i><h3>Registo e Proteção de Catálogo</h3><p>Salvaguarda autoral e legal.</p></div>
+            <div class="service-card"><i class="fas fa-chart-simple"></i><h3>Marketing Musical</h3><p>Campanhas estratégicas, playlists.</p></div>
+            <div class="service-card"><i class="fas fa-headphones"></i><h3>Venda de Instrumentais</h3><p>Beat store e licenciamento.</p></div>
+        </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos">
+        <h2 class="section-title">💎 Planos de Distribuição</h2>
+        <div class="grid-cards">
+            <div class="plan-card">
+                <h3>FREE</h3>
+                <p style="color:#6a6480; font-size:0.9rem; margin-top:-0.5rem;">1 lançamento por ano — Single, EP ou Álbum até 30 faixas</p>
+                <div class="plan-price">Gratuito</div>
+                <ul style="margin: 1rem 0 1.5rem 1.2rem; line-height: 1.6;">
+                    <li>✅ 80% da receita para o artista</li>
+                    <li>✅ Relatórios avançados e analytics</li>
+                    <li>✅ Suporte por E-mail ou WhatsApp</li>
+                </ul>
+                <a href="https://distroangola.github.io/app" target="_blank" class="btn btn-outline-lilac" style="width:100%; text-align:center;">Criar conta</a>
+            </div>
+            <div class="plan-card">
+                <h3>STANDARD</h3>
+                <p style="color:#6a6480; font-size:0.9rem; margin-top:-0.5rem;">6 lançamentos — Single, EP, Mixtape ou Álbum · 3 meses</p>
+                <div class="plan-price">10.000 Kz</div>
+                <ul style="margin: 1rem 0 1.5rem 1.2rem; line-height: 1.6;">
+                    <li>✅ 80% da receita para o artista</li>
+                    <li>✅ Relatórios avançados e analytics</li>
+                    <li>🚀 Suporte prioritário</li>
+                </ul>
+                <a href="https://distroangola.github.io/app" target="_blank" class="btn btn-outline-lilac" style="width:100%; text-align:center;">Escolher Standard</a>
+            </div>
+            <div class="plan-card">
+                <h3>PREMIUM</h3>
+                <p style="color:#6a6480; font-size:0.9rem; margin-top:-0.5rem;">12 lançamentos — Single, EP, Mixtape ou Álbum · 6 meses</p>
+                <div class="plan-price">20.000 Kz</div>
+                <ul style="margin: 1rem 0 1.5rem 1.2rem; line-height: 1.6;">
+                    <li>✅ 80% da receita para o artista</li>
+                    <li>✅ Relatórios avançados e analytics</li>
+                    <li>🚀 Suporte prioritário</li>
+                </ul>
+                <a href="https://distroangola.github.io/app" target="_blank" class="btn btn-outline-lilac" style="width:100%; text-align:center;">Escolher Premium</a>
+            </div>
+            <div class="plan-card">
+                <h3>💰 Pagar por Lançamento</h3>
+                <p style="color:#6a6480; font-size:0.9rem; margin-top:-0.5rem;">Sem mensalidade — paga apenas quando lanças.</p>
+                <ul style="margin: 1rem 0 1rem 1.2rem; line-height: 1.6;">
+                    <li>Single — <strong>2.000 Kz</strong></li>
+                    <li>EP — <strong>5.000 Kz</strong></li>
+                    <li>Mixtape / Álbum — <strong>7.000 Kz</strong></li>
+                </ul>
+                <ul style="margin: 0 0 1.5rem 1.2rem; line-height: 1.6;">
+                    <li>✅ 80% da receita para o artista</li>
+                    <li>✅ Relatórios avançados e analytics</li>
+                    <li>🚀 Suporte prioritário</li>
+                </ul>
+                <a href="https://distroangola.github.io/app" target="_blank" class="btn btn-outline-lilac" style="width:100%; text-align:center;">Criar conta</a>
+            </div>
+            <div class="plan-card featured">
+                <h3>VIP</h3>
+                <p style="color:#6a6480; font-size:0.9rem; margin-top:-0.5rem;">Sem mensalidade — preços por lançamento, no topo de gama.</p>
+                <ul style="margin: 1rem 0 1rem 1.2rem; line-height: 1.6;">
+                    <li>Single (1 faixa) — <strong>20.000 Kz</strong></li>
+                    <li>EP (2–6 faixas) — <strong>40.000 Kz</strong></li>
+                    <li>Álbum (7–18 faixas) — <strong>60.000 Kz</strong></li>
+                    <li>Extended Album (19+ faixas) — <strong>80.000 Kz</strong></li>
+                </ul>
+                <ul style="margin: 0 0 1.5rem 1.2rem; line-height: 1.6;">
+                    <li>✨ 100% da receita para o artista</li>
+                    <li>✅ Relatórios avançados e analytics</li>
+                    <li>🚀 Suporte prioritário</li>
+                </ul>
+                <a href="https://distroangola.github.io/app" target="_blank" class="btn btn-primary" style="width:100%; text-align:center;">Escolher VIP</a>
+            </div>
+        </div>
+        <p style="margin-top: 1.5rem; background: #f0eaff; padding: 0.8rem; border-radius: 2rem; text-align: center;"><i class="fas fa-credit-card"></i> Pagamento expresso via <strong>956***063</strong> (enviar comprovativo para o nosso WhatsApp ou email)</p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <h2 class="section-title">❓ Perguntas Frequentes</h2>
+        <div class="faq-list">
+            <div class="faq-item"><div class="faq-question">⏳ Quanto tempo leva a aprovação? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Entre 24 horas e 72 horas úteis, dependendo da revisão do conteúdo.</div></div>
+            <div class="faq-item"><div class="faq-question">🌍 Em quais plataformas a minha música será enviada? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Spotify, Apple Music, TikTok, YouTube Music, Facebook/Instagram, Deezer, Boomplay, Amazon Music, Anghami, Tidal e mais.</div></div>
+            <div class="faq-item"><div class="faq-question">🗑️ Posso remover uma música depois de lançar? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Sim, mediante solicitação oficial via ticket de suporte.</div></div>
+            <div class="faq-item"><div class="faq-question">🎤 Posso lançar músicas com participação? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Sim, participações e colaborações são aceites, com devido crédito.</div></div>
+            <div class="faq-item"><div class="faq-question">💰 Quando recebo os meus royalties? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Conforme o ciclo de pagamento das plataformas digitais (geralmente 2-3 meses após o streaming).</div></div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO (Destaques mock) -->
+    <section id="catalogo">
+        <h2 class="section-title">🎧 Catálogo em Destaque</h2>
+        <p class="section-sub">Artistas que já confiam na nossa distribuição e constroem legado.</p>
+        <div class="catalog-grid">
+            <div class="catalog-item"><div class="catalog-icon"><i class="fas fa-compact-disc"></i></div><h4>Kiluanje "Origins"</h4><p>Álbum · Afro-soul</p><small>Streamings globais</small></div>
+            <div class="catalog-item"><div class="catalog-icon"><i class="fas fa-microphone-alt"></i></div><h4>Maya Ferreira</h4><p>Single "Saudades"</p><small>+50k streams</small></div>
+            <div class="catalog-item"><div class="catalog-icon"><i class="fas fa-headphones"></i></div><h4>369LYRA feat. 369Universe The Artist</h4><p>Single "MAGUA!"</p><small>Destaque Spotify</small></div>
+            <div class="catalog-item"><div class="catalog-icon"><i class="fas fa-star"></i></div><h4>369Universe The Artist</h4><p>N.B.N.R (Novo Banzelo Nessas Ruas) "EP"</p><small>Em parceria Distro</small></div>
+        </div>
+        <div style="margin-top: 2rem; text-align: center;"><a href="https://distroangola.github.io/app" target="_blank" class="btn btn-outline-lilac">Quero lançar meu catálogo →</a></div>
+    </section>
+
+    <!-- SUPORTE -->
+    <section id="suporte">
+        <h2 class="section-title">📞 Suporte ao Artista</h2>
+        <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(240px,1fr));">
+            <div class="service-card"><i class="fab fa-whatsapp" style="font-size: 2rem;"></i><h3>WhatsApp Oficial</h3><p>Atendimento rápido e seguro.</p><a href="https://wa.me/message/A7S2PRDY4U2GM1" target="_blank" class="btn btn-outline-lilac" style="margin-top: 1rem;">Falar agora →</a></div>
+            <div class="service-card"><i class="fas fa-robot"></i><h3>Chatbot Inteligente</h3><p>Respostas automáticas, dúvidas 24/24.</p><a href="https://distroangola.github.io/chatbot" target="_blank" class="btn btn-outline-lilac" style="margin-top: 1rem;">Abrir Chatbot →</a></div>
+            <div class="service-card"><i class="fas fa-envelope"></i><h3>Email Corporativo</h3><p>distroangolateam@gmail.com</p><a href="mailto:distroangolateam@gmail.com" class="btn btn-outline-lilac" style="margin-top: 1rem;">Enviar Email</a></div>
+        </div>
+    </section>
+
+    <!-- CONTACTO + REDES + STREAMINGS -->
+    <section id="contacto">
+        <h2 class="section-title">🌐 Contacto & Redes</h2>
+        <div class="grid-cards">
+            <div class="service-card"><i class="fab fa-twitter"></i><h3>X (Twitter)</h3><a href="https://x.com/DAngolaGroup" target="_blank">@DAngolaGroup</a></div>
+            <div class="service-card"><i class="fab fa-instagram"></i><h3>Instagram</h3><a href="https://www.instagram.com/distroangolagroup/" target="_blank">@distroangolagroup</a></div>
+            <div class="service-card"><i class="fab fa-facebook"></i><h3>Facebook</h3><a href="https://www.facebook.com/distroangolagroup/about/" target="_blank">DISTRO ANGOLA Group</a></div>
+            <div class="service-card"><i class="fab fa-spotify"></i><h3>Spotify</h3><a href="https://open.spotify.com/intl-pt/artist/2pIGHEDNteYKhPRQcpfUvw" target="_blank">Ouvir no Spotify</a></div>
+            <div class="service-card"><i class="fab fa-apple"></i><h3>Apple Music</h3><a href="https://music.apple.com/us/artist/distro-angola-strikingly/1867289140" target="_blank">Apple Music</a></div>
+            <div class="service-card"><i class="fab fa-youtube"></i><h3>YouTube</h3><a href="https://youtube.com/@distroangolagroup" target="_blank">Canal oficial</a></div>
+        </div>
+        <div style="background: #faf5ff; border-radius: 2rem; padding: 1.5rem; margin-top: 2rem; text-align: center;">
+            <i class="fas fa-map-marker-alt" style="color:#9b4dff;"></i> <strong>Luanda, Angola</strong> — Distribuindo talento. Construindo legados.
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER + LINKS LEGAIS -->
+<footer>
+    <div class="footer-container">
+        <div><h4>DISTRO ANGOLA</h4><p>Primeira distribuidora musical angolana.<br>Missão: Facilitar artistas angolanos a receberem royalties em kwanzas.</p></div>
+        <div class="footer-links"><h4>Navegação</h4><a href="#home">Home</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#planos">Planos</a><a href="#faq">FAQ</a></div>
+        <div class="legal-links"><h4>Legal</h4>
+            <a href="#" class="legal-link" data-modal="terms">📜 Termos de Uso</a>
+            <a href="#" class="legal-link" data-modal="privacy">🔒 Política de Privacidade</a>
+            <a href="#" class="legal-link" data-modal="royalties">💰 Política de Royalties</a>
+            <a href="#" class="legal-link" data-modal="copyright">© Direitos Autorais</a>
+            <a href="#" class="legal-link" data-modal="fraude">🚫 Política Anti-Fraude</a>
+        </div>
+        <div class="social-icons">
+            <h4>Siga-nos</h4>
+            <a href="https://x.com/DAngolaGroup" target="_blank" title="X (Twitter)"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/distroangolagroup/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/distroangolagroup/about/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@distroangolagroup" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 DISTRO ANGOLA Group — Todos os direitos reservados. Luanda, Angola.
+    </div>
+</footer>
+
+<!-- Modal legal -->
+<div id="legalModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalBody"></p>
+        <button class="close-modal">Fechar</button>
+    </div>
+</div>
+
+<script>
+    // Menu mobile toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if(menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    // Fechar menu ao clicar num link (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-question');
+    faqItems.forEach(question => {
+        question.addEventListener('click', () => {
+            const answer = question.parentElement.querySelector('.faq-answer');
+            answer.classList.toggle('show');
+            const icon = question.querySelector('i');
+            if(icon) icon.classList.toggle('fa-chevron-up');
+        });
+    });
+
+    // Chatbot nav button (abre link externo)
+    const chatbotNav = document.getElementById('chatbotNavBtn');
+    if(chatbotNav) {
+        chatbotNav.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open('https://distroangola.github.io/chatbot', '_blank');
+        });
+    }
+
+    // Modal Legal dinâmico
+    const modal = document.getElementById('legalModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.querySelector('.close-modal');
+
+    const legalContents = {
+        terms: { title: "📜 Termos de Uso", body: "Ao utilizar a DISTRO ANGOLA, o artista declara que detém todos os direitos das obras. Compromete-se a não enviar conteúdo infrator. A distribuição segue contrato padrão com royalty split 80% artista / 20% plataforma. Qualquer violação poderá resultar em remoção de catálogo." },
+        privacy: { title: "🔒 Política de Privacidade", body: "Os dados pessoais são recolhidos para gestão de distribuição, pagamentos e comunicação. Não partilhamos com terceiros sem consentimento, exceto parceiros de distribuição (lojas digitais). Você pode solicitar remoção de dados via suporte." },
+        royalties: { title: "💰 Política de Royalties", body: "Royalties provenientes de streams são pagos após recebimento das plataformas. Descontamos taxa administrativa de 20%. Artistas recebem via transferência bancária ou mobile money a partir de 50.000 Kz. Pagamentos trimestrais." },
+        copyright: { title: "© Direitos Autorais e Propriedade Intelectual", body: "O artista mantém integralmente os direitos autorais das suas obras. A Distro Angola apenas distribui mediante licença. Caso exista sample não autorizado, a responsabilidade é exclusiva do artista." },
+        fraude: { title: "🚫 Política Anti-Fraude e Conteúdo Infrator", body: "É proibido conteúdo com discurso de ódio, violência, material ilegal ou violação de direitos autorais. A deteção leva à remoção imediata e banimento da conta. Denúncias podem ser enviadas ao nosso email." }
+    };
+
+    document.querySelectorAll('.legal-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const modalKey = link.getAttribute('data-modal');
+            if(legalContents[modalKey]) {
+                modalTitle.innerText = legalContents[modalKey].title;
+                modalBody.innerText = legalContents[modalKey].body;
+                modal.style.display = 'flex';
+            } else {
+                modalTitle.innerText = "Informação Legal";
+                modalBody.innerText = "Consulte nossos canais oficiais para detalhes completos.";
+                modal.style.display = 'flex';
+            }
+        });
+    });
+
+    if(closeModalBtn) {
+        closeModalBtn.addEventListener('click', () => modal.style.display = 'none');
+    }
+    window.addEventListener('click', (e) => {
+        if(e.target === modal) modal.style.display = 'none';
+    });
+
+    // Scroll suave para todas as ancoras
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if(target === "#" || target === "") return;
+            const element = document.querySelector(target);
+            if(element) {
+                e.preventDefault();
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
